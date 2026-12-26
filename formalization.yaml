@@ -1,0 +1,323 @@
+version: v0.4
+project:
+  name: Elastic Mathematics — Infinite Observational Equivalence, Arithmetic Rigidity and Reconstruction
+    Under Changes of Scale
+  description: For each prime p we compare arithmetic progressions in a column of Stirling numbers
+    of the second kind modulo p³. The column is k = p⁴ + cp³ − p² − p + 1, with c = ⌊max(p−3,0)/2⌋.
+    At position t, turn j gives S(k−1 + (t+(p−1)j)p³, k). The first residue determines the entire
+    ordered record. For p ≥ 5 the third base-p digit is linear in j+1. A divisibility test involving
+    two Catalan numbers classifies equal records at positions a and b with 2 ≤ a < b < p. Position
+    one and the small primes have separate rules. The only run of three consecutive positions sharing
+    a nonzero record occurs at positions 4, 5 and 6 for p = 23. A spacing bound controls both the
+    size of a class of equal nonzero records and the number of distinct records. For p ≥ 5 a second
+    sampling scale recovers each position with a nonzero record. Allowing a fixed rotation after a
+    zero first digit gives an injective experiment precisely at the half-turn and its two neighboring
+    rotations. Among primes from 5 through 997, exactly 5 and 11 lack a repeated nonzero record. The
+    least uniform upper bound on the second position of a witnessing pair in the other cases is 79.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B73
+  - 11B65
+  - 11A07
+sources:
+- title: Elastic Mathematics — What is free to change? Representation, observation and the recovery
+    of structure
+  authors:
+  - Cassandra Gustafson
+  type: paper
+  location: Elastic-Mathematics-PALOMAR-243.pdf, 25 December 2026, §§7S25–7S40, especially pp. 131–143
+  relationship: formalizes
+  note: The accompanying research manuscript and its earlier Lean development present the results
+    together. This submission isolates the comparison of infinite records, size bounds, reconstruction
+    and finite census in that work. The table below gives the exact selection.
+- title: Stirling numbers and periodic points
+  authors:
+  - Piotr Miska
+  - Tom Ward
+  type: paper
+  id: https://doi.org/10.4064/aa210309-9-8
+  relationship: background
+  note: The study of almost realizability of shifted Stirling sequences motivates the arithmetic columns
+    in the manuscript. The present question concerns equality of subsequences modulo p³.
+- title: Dold sequences, periodic points, and dynamics
+  authors:
+  - Jakub Byszewski
+  - Grzegorz Graff
+  - Thomas Ward
+  type: paper
+  id: https://doi.org/10.1112/blms.12531
+  location: Theorem 4.18 and subsequent discussion
+  relationship: background
+  note: This gives the shifted sequence S(n+k−1,k) and sets out the multiplier problem studied earlier
+    in the manuscript. The selected theorems compare records at a fixed modulus.
+- title: Minimum periods of S(n, k) modulo M
+  authors:
+  - Y. H. Harris Kwong
+  type: paper
+  id: https://www.fq.math.ca/Scanned/27-3/kwong.pdf
+  relationship: background
+  note: Context for periodicity of an entire Stirling column. Agreement from turn zero on two specified
+    progressions asks a finer question about the entries of that column.
+- title: Catalan and Apéry numbers in residue classes
+  authors:
+  - Moubariz Z. Garaev
+  - Florian Luca
+  - Igor E. Shparlinski
+  type: paper
+  id: https://doi.org/10.1016/j.jcta.2005.08.003
+  relationship: background
+  note: Context for the distribution of Catalan residues. Here the Stirling digit determines a weighted
+    Catalan value on a restricted interval, and the question is when two such values agree. The proof
+    uses no character-sum estimate from this paper.
+related_formalizations:
+- id: PALOMAR-Lean-2059.zip, SHA-256 b04a23d9c9cd7f87668ff167a013c296d3e3cf6f498b49722b32df6ebb155e85
+  relationship: builds-on
+  note: Prior research archive accompanying the 243-page manuscript. The relevant arguments in Elastic.Stirling.Short.Rows
+    and their prerequisites were ported to Lean modules. The decoder criterion comes from the earlier
+    ElasticMathematics.lean. This repository carries the proof sources it needs. The archive identifier
+    records lineage only.
+status:
+  scope: The comparison uses equality of all aligned turns j ≥ 0 at positions 1 through p−1. The small-prime
+    clauses use natural-number subtraction, with a single possible position at two. In the statements
+    for p ≥ 5 a live position is an integer from 2 through (p+1)/2. Consecutive positions and positive
+    spacings use ordinary addition without wrapping. Rotation is cyclic. Sampling at another scale
+    or position requires access to the source. Only the listed declarations are submitted for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Palomar.InfiniteRecords.digit_formula
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.one_turn_suffices
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.all_primes
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.informative_pair
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.seven_only
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.adjacent_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.triple_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.no_four
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.equal_at_distance
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.multiplicity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.diversity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.decode_scale
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.dilation_test
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.blind_count
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.rotation_test
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.complete_recovery
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.census
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.witness79
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Palomar.InfiniteRecords.lowest857
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: Earlier interactive exploration of representation, observation and reconstruction,
+      and assistance with exposition. Historical model versions are unavailable.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: Codex
+    tool_setup: Lean 4.37.1, Mathlib, Lake, Python and LaTeX for mathematical development, proof generation,
+      numerical checks, writing and preparation of the comparison modules.
+    prompting_notes: Generalize the equal rows at seven to every prime, determine exactly when distinct
+      positions agree forever, check the proofs in Lean and preserve the full manuscript.
+  notes: Cassandra Gustafson originated the research questions, directed the investigation and selected
+    its aims. OpenAI systems developed arguments, generated Lean statements and proofs, wrote and
+    revised manuscript text, and prepared tests and metadata.
+fidelity:
+  divergences: The choice H = ⌈p^(1/3)⌉ in the class bound is an instance of the proved integer inequality
+    for any 1 ≤ H ≤ p with H³ ≥ p. The count of positions silent in both views uses two truncated
+    natural subtractions to express an absolute difference. The decoder at a half-turn is defined
+    on realized readings. Injectivity concerns the specified experiment and does not assert optimality
+    among all observation strategies. Existence of a repeated live record at every prime greater than
+    eleven remains unsettled here. Historical interpretation, empirical results and other chapters
+    of the manuscript are outside this comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI GPT-6 via Codex (statement and source comparison)
+  notes: The preparation process included checks by AI agents of statements against the manuscript
+    and of the declared proof dependencies. Local Comparator checked all 19 declarations with Lean, Con-Ron and NanoDa. Only the Challenge contains statement holes. No independent human review or prior registry approval
+    of this selection is claimed. Novelty is unknown.
+alignment:
+  statements:
+  - source: Manuscript §§7S25, 7S29
+    lean: Palomar.InfiniteRecords.digit_formula
+    module: Solution
+    status: proved
+    note: For prime p ≥ 5 each third digit equals the slope at that position times j+1, in the field
+      of p elements.
+  - source: Manuscript §§7S29, 7S33
+    lean: Palomar.InfiniteRecords.one_turn_suffices
+    module: Solution
+    status: proved
+    note: At any prime the two ordered residue sequences agree at every turn exactly when they agree
+      at turn zero.
+  - source: Manuscript §§7S29, 7S30, 7S33
+    lean: Palomar.InfiniteRecords.all_primes
+    module: Solution
+    status: proved
+    note: For ordered positions a < b, the only pair below prime five occurs at three and agrees.
+      For p ≥ 5, position one agrees with b exactly if c+b ≥ p. When a ≥ 2, agreement is equivalent
+      to p dividing the Catalan difference.
+  - source: Manuscript §7S30
+    lean: Palomar.InfiniteRecords.informative_pair
+    module: Solution
+    status: proved
+    note: For p ≥ 5 a pair a < b shares a nonzero record exactly if 2 ≤ a, 2b ≤ p+1 and p divides
+      the Catalan difference.
+  - source: Manuscript §7S30
+    lean: Palomar.InfiniteRecords.seven_only
+    module: Solution
+    status: proved
+    note: Among primes at least five, positions two and three agree precisely at seven.
+  - source: Manuscript §7S31
+    lean: Palomar.InfiniteRecords.adjacent_iff
+    module: Solution
+    status: proved
+    note: For p ≥ 5, live a and a+1 < p, consecutive rows agree exactly if p divides 7a²+6a+2.
+  - source: Manuscript §7S31
+    lean: Palomar.InfiniteRecords.triple_iff
+    module: Solution
+    status: proved
+    note: For p ≥ 5, live a and a+2 < p, three consecutive rows agree exactly when p = 23 and a =
+      4.
+  - source: Manuscript §7S31
+    lean: Palomar.InfiniteRecords.no_four
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and live a with a+3 < p, four consecutive rows cannot all agree.
+  - source: Manuscript §7S34
+    lean: Palomar.InfiniteRecords.equal_at_distance
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and 1 ≤ h < p, at most h+1 starts have two live positions h apart with identical
+      records. The bound counts all such pairs together.
+  - source: Manuscript §7S35
+    lean: Palomar.InfiniteRecords.multiplicity
+    module: Solution
+    status: proved
+    note: If all members of a set S of live positions have the same record, then 2|S|+2 ≤ 3H²+H for
+      every integer H from 1 through p with H³ ≥ p, for p ≥ 5.
+  - source: Manuscript §7S36
+    lean: Palomar.InfiniteRecords.diversity
+    module: Solution
+    status: proved
+    note: For p ≥ 5 the number K of distinct infinite records on the live interval satisfies p+3 ≤
+      8K²+8K.
+  - source: Manuscript §7S32
+    lean: Palomar.InfiniteRecords.decode_scale
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and live t, multiply the sampling index by p at any turn. Dividing the new digit
+      by the first original digit and subtracting one gives t modulo p.
+  - source: Manuscript §7S39
+    lean: Palomar.InfiniteRecords.dilation_test
+    module: Solution
+    status: proved
+    note: For p ≥ 5 choose positions sharing a record. At any common turn scaling by 1+(p−1)d for
+      natural d gives equal digits exactly if the positions coincide, the record vanishes, or p divides
+      d.
+  - source: Manuscript §7S40
+    lean: Palomar.InfiniteRecords.blind_count
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and 0 ≤ r < p−1 there are exactly |r−N| positions silent before and after rotation
+      by r, with N = (p−1)/2.
+  - source: Manuscript §7S40
+    lean: Palomar.InfiniteRecords.rotation_test
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and 0 ≤ r < p−1, at any fixed scaled turn, the experiment distinguishes all positions
+      exactly when r lies within one step of the half-turn.
+  - source: Manuscript §7S40
+    lean: Palomar.InfiniteRecords.complete_recovery
+    module: Solution
+    status: proved
+    note: For p ≥ 5 and any fixed scaled turn, a half-turn admits a decoder returning every original
+      position from the readings this experiment can produce.
+  - source: Manuscript §7S37
+    lean: Palomar.InfiniteRecords.census
+    module: Solution
+    status: proved
+    note: Among primes from 5 through 997, a repeated nonzero record exists precisely outside the
+      two exceptions 5 and 11.
+  - source: Manuscript §7S37
+    lean: Palomar.InfiniteRecords.witness79
+    module: Solution
+    status: proved
+    note: Each positive case in that finite range has a pair whose later position is at most 79.
+  - source: Manuscript §7S37
+    lean: Palomar.InfiniteRecords.lowest857
+    module: Solution
+    status: proved
+    note: At 857, positions 52 and 79 have identical nonzero records, and every distinct pair strictly
+      below 79 differs.

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.InfiniteRecords.digit_formula",
+    "Palomar.InfiniteRecords.one_turn_suffices",
+    "Palomar.InfiniteRecords.all_primes",
+    "Palomar.InfiniteRecords.informative_pair",
+    "Palomar.InfiniteRecords.seven_only",
+    "Palomar.InfiniteRecords.adjacent_iff",
+    "Palomar.InfiniteRecords.triple_iff",
+    "Palomar.InfiniteRecords.no_four",
+    "Palomar.InfiniteRecords.equal_at_distance",
+    "Palomar.InfiniteRecords.multiplicity",
+    "Palomar.InfiniteRecords.diversity",
+    "Palomar.InfiniteRecords.decode_scale",
+    "Palomar.InfiniteRecords.dilation_test",
+    "Palomar.InfiniteRecords.blind_count",
+    "Palomar.InfiniteRecords.rotation_test",
+    "Palomar.InfiniteRecords.complete_recovery",
+    "Palomar.InfiniteRecords.census",
+    "Palomar.InfiniteRecords.witness79",
+    "Palomar.InfiniteRecords.lowest857"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
